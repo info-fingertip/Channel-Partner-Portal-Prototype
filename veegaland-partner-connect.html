@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veegaland Partner Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-deep:#0f4429;
+  --green:#1f7a3d;
+  --green-bright:#54b03a;
+  --gold:#f2a71b;
+  --gold-deep:#dd8c00;
+  --ink:#16261c;
+  --ink-soft:#3a4d40;
+  --muted:#6f8174;
+  --bg:#eef2ee;
+  --bg-2:#e4ebe4;
+  --card:#ffffff;
+  --border:#dde6dd;
+  --border-strong:#c7d4c7;
+  --shadow:0 1px 2px rgba(15,68,41,.06),0 6px 20px rgba(15,68,41,.06);
+  --shadow-lg:0 12px 40px rgba(15,68,41,.16);
+  --radius:14px;
+  --radius-sm:9px;
+  --blue:#2b6cb0;--blue-bg:#e8f1fb;
+  --purple:#6b46c1;--purple-bg:#efeafe;
+  --teal:#0d9488;--teal-bg:#e0f5f2;
+  --amber:#b9770b;--amber-bg:#fdf2dc;
+  --red:#c0392b;--red-bg:#fbe9e7;
+  --gray:#5f6f63;--gray-bg:#eceeec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Manrope',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+}
+h1,h2,h3,h4,.disp{font-family:'Bricolage Grotesque','Manrope',sans-serif;letter-spacing:-.02em;line-height:1.1}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,select,textarea{font-family:inherit;font-size:14px}
+.hidden{display:none!important}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#c2d0c2;border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:9px;font-weight:700;font-size:13.5px;transition:.15s;white-space:nowrap}
+.btn-primary{background:linear-gradient(180deg,var(--green) 0%,var(--green-deep) 100%);color:#fff;box-shadow:0 2px 6px rgba(15,68,41,.25)}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);color:#3d2900;box-shadow:0 2px 6px rgba(221,140,0,.3)}
+.btn-gold:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--green-deep);border:1.5px solid var(--border-strong)}
+.btn-ghost:hover{border-color:var(--green);background:#f5f9f5}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+.btn-block{width:100%;justify-content:center;padding:12px}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);position:relative;transition:.15s}
+.icon-btn:hover{background:rgba(255,255,255,.16)}
+
+/* ============ LOGIN ============ */
+#loginScreen{position:fixed;inset:0;display:flex;z-index:50;background:var(--green-deep)}
+.login-visual{flex:1.15;position:relative;overflow:hidden;display:none}
+@media(min-width:900px){.login-visual{display:block}}
+.login-visual .slides{position:absolute;inset:0}
+.login-visual .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s ease;transform:scale(1.05)}
+.login-visual .slide.active{opacity:1}
+.login-visual .veil{position:absolute;inset:0;background:linear-gradient(120deg,rgba(15,68,41,.86) 0%,rgba(15,68,41,.5) 45%,rgba(15,68,41,.2) 100%)}
+.login-feature{position:absolute;left:54px;bottom:60px;right:54px;color:#fff;z-index:2}
+.lf-tag{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:#3d2900;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:6px 13px;border-radius:30px;margin-bottom:18px}
+.lf-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#3d2900;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.login-feature h1{font-size:46px;font-weight:800;margin-bottom:10px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.login-feature .loc{font-size:16px;opacity:.92;margin-bottom:18px;font-weight:600}
+.login-feature .loc svg{vertical-align:-3px;margin-right:5px}
+.lf-pills{display:flex;gap:10px;flex-wrap:wrap}
+.lf-pills span{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);padding:8px 15px;border-radius:30px;font-size:13px;font-weight:600}
+.login-dots{position:absolute;top:34px;right:48px;display:flex;gap:8px;z-index:2}
+.login-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:.3s}
+.login-dots i.on{background:var(--gold);width:26px;border-radius:6px}
+
+.login-panel{width:100%;max-width:480px;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:48px 52px;overflow-y:auto}
+@media(min-width:900px){.login-panel{width:480px;flex:none}}
+.login-logo{height:54px;margin-bottom:30px}
+.login-panel h2{font-size:27px;font-weight:800;color:var(--green-deep)}
+.login-sub{color:var(--muted);margin:6px 0 26px;font-size:14.5px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+.field .req{color:var(--red)}
+.input,select.input,textarea.input{width:100%;padding:11px 13px;border:1.5px solid var(--border-strong);border-radius:9px;background:#fff;color:var(--ink);transition:.15s}
+.input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(31,122,61,.13)}
+textarea.input{resize:vertical;min-height:70px}
+.input-wrap{position:relative}
+.input-wrap .eye{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--muted);cursor:pointer}
+.login-row{display:flex;justify-content:space-between;align-items:center;margin:4px 0 22px;font-size:13px}
+.login-row label{display:flex;align-items:center;gap:7px;color:var(--ink-soft);cursor:pointer}
+.link{color:var(--green);font-weight:700;cursor:pointer;background:none}
+.link:hover{text-decoration:underline}
+.login-divider{text-align:center;margin:22px 0;color:var(--muted);font-size:13px;position:relative}
+.login-divider::before,.login-divider::after{content:"";position:absolute;top:50%;width:38%;height:1px;background:var(--border-strong)}
+.login-divider::before{left:0}.login-divider::after{right:0}
+.login-foot{margin-top:26px;font-size:12px;color:var(--muted);text-align:center;line-height:1.6}
+
+/* ============ APP SHELL ============ */
+#app{display:none;flex-direction:column;height:100vh}
+.topbar{background:linear-gradient(180deg,var(--green-deep),#0c3a22);color:#fff;display:flex;align-items:center;gap:18px;padding:0 22px;height:60px;flex-shrink:0;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.topbar .logo{height:34px}
+.global-search{flex:1;max-width:440px;position:relative}
+.global-search input{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:9px 14px 9px 38px;color:#fff;font-size:13.5px}
+.global-search input::placeholder{color:rgba(255,255,255,.6)}
+.global-search input:focus{outline:none;background:rgba(255,255,255,.2);border-color:var(--gold)}
+.global-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.7)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.badge-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;background:var(--gold);border-radius:50%;border:1.5px solid var(--green-deep)}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-deep));display:flex;align-items:center;justify-content:center;font-weight:800;color:#3d2900;font-size:14px;border:2px solid rgba(255,255,255,.3);margin-left:6px}
+.partner-chip{display:flex;align-items:center;gap:10px;cursor:pointer;padding:4px 6px 4px 4px;border-radius:30px;transition:.15s}
+.partner-chip:hover{background:rgba(255,255,255,.12)}
+.partner-chip .nm{font-size:13px;font-weight:700;line-height:1.2}
+.partner-chip .rk{font-size:11px;color:var(--gold);font-weight:700}
+
+/* tabs */
+.tabbar{background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:2px;padding:0 18px;flex-shrink:0;overflow-x:auto;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.tab{padding:15px 17px 13px;font-size:14px;font-weight:700;color:var(--ink-soft);border-bottom:3px solid transparent;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:.15s}
+.tab:hover{color:var(--green);background:#f6faf6}
+.tab.active{color:var(--green-deep);border-bottom-color:var(--gold)}
+.tab svg{opacity:.85}
+.tab .tcount{background:var(--bg-2);color:var(--ink-soft);font-size:11px;font-weight:800;padding:1px 7px;border-radius:20px}
+.tab.active .tcount{background:var(--gold);color:#3d2900}
+
+.main{flex:1;overflow-y:auto;padding:22px 26px 60px}
+.view{display:none;animation:fade .3s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.page-head h2{font-size:23px;font-weight:800;color:var(--green-deep)}
+.page-head .sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+
+/* ============ CAROUSEL ============ */
+.carousel{position:relative;border-radius:var(--radius);overflow:hidden;height:200px;box-shadow:var(--shadow);margin-bottom:22px}
+.carousel .track{display:flex;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.carousel .cslide{min-width:100%;height:100%;position:relative;background-size:cover;background-position:center;display:flex;align-items:center}
+.carousel .cveil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,68,41,.9),rgba(15,68,41,.35) 60%,transparent)}
+.cslide .ctext{position:relative;z-index:2;padding:0 44px;color:#fff;max-width:60%}
+.cslide .ctag{display:inline-block;background:var(--gold);color:#3d2900;font-size:11px;font-weight:800;padding:5px 12px;border-radius:20px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:11px}
+.cslide h3{font-size:27px;font-weight:800;margin-bottom:6px;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.cslide p{font-size:14px;opacity:.95;font-weight:500}
+.cdots{position:absolute;bottom:14px;right:20px;display:flex;gap:7px;z-index:3}
+.cdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer;transition:.3s}
+.cdots i.on{background:var(--gold);width:22px;border-radius:5px}
+.carousel .cnav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;z-index:3;color:var(--green-deep);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.carousel .cnav:hover{background:#fff}
+.cnav.prev{left:14px}.cnav.next{right:14px}
+
+/* ============ HOME LAYOUT ============ */
+.home-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:1080px){.home-grid{grid-template-columns:minmax(0,7fr) minmax(280px,3fr)}}
+
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;transition:.18s}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--border-strong)}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--green))}
+.kpi .kt{font-size:12px;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.kpi .kt .ic{width:26px;height:26px;border-radius:8px;background:var(--accent-bg,#e8f3ea);color:var(--accent,var(--green));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.kpi .kv{font-size:27px;font-weight:800;color:var(--ink);font-family:'Bricolage Grotesque',sans-serif}
+.kpi .kd{font-size:11.5px;font-weight:700;margin-top:3px;display:flex;align-items:center;gap:4px}
+.kpi .kd.up{color:var(--green)}.kpi .kd.down{color:var(--red)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border)}
+.card-head h3{font-size:15.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:9px}
+.card-head h3 .ic{color:var(--green)}
+.card-body{padding:16px 18px}
+.card-link{font-size:12.5px;color:var(--green);font-weight:700;cursor:pointer}
+
+/* project-wise bars */
+.barrow{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--border)}
+.barrow:last-child{border-bottom:none}
+.barrow .bn{width:120px;font-size:13px;font-weight:700;flex-shrink:0}
+.barrow .bn small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.bartrack{flex:1;height:24px;background:var(--bg-2);border-radius:6px;overflow:hidden;position:relative}
+.barfill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--green-bright),var(--green));display:flex;align-items:center;padding-left:9px;color:#fff;font-size:11.5px;font-weight:800;min-width:30px}
+.barfill.gold{background:linear-gradient(90deg,var(--gold),var(--gold-deep));color:#3d2900}
+.barval{width:auto;font-size:13px;font-weight:800;flex-shrink:0;text-align:right;min-width:54px}
+
+/* mini stat table */
+.ministat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:1px;background:var(--border);border-radius:10px;overflow:hidden}
+.ministat>div{background:#fff;padding:13px 14px}
+.ministat .l{font-size:11.5px;color:var(--muted);font-weight:700}
+.ministat .v{font-size:19px;font-weight:800;color:var(--green-deep);font-family:'Bricolage Grotesque',sans-serif}
+
+/* ============ TODAY PLAN sidebar ============ */
+.plan{position:sticky;top:0}
+.subtabs{display:flex;gap:4px;background:var(--bg-2);padding:4px;border-radius:10px;margin-bottom:14px}
+.subtab{flex:1;text-align:center;padding:8px;font-size:12.5px;font-weight:700;color:var(--ink-soft);border-radius:7px;transition:.15s}
+.subtab.active{background:#fff;color:var(--green-deep);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.plan-item{display:flex;gap:12px;padding:12px;border:1px solid var(--border);border-radius:11px;margin-bottom:10px;transition:.15s;cursor:pointer;background:#fff}
+.plan-item:hover{border-color:var(--green);box-shadow:var(--shadow)}
+.plan-time{flex-shrink:0;width:52px;text-align:center}
+.plan-time .hr{font-size:15px;font-weight:800;color:var(--green-deep);font-family:'Bricolage Grotesque',sans-serif}
+.plan-time .ap{font-size:10px;color:var(--muted);font-weight:700}
+.plan-mid{flex:1;border-left:2px solid var(--bg-2);padding-left:12px}
+.plan-mid .pn{font-size:13.5px;font-weight:700}
+.plan-mid .pm{font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:5px}
+.plan-type{font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em;display:inline-block;margin-top:6px}
+.pt-follow{background:var(--amber-bg);color:var(--amber)}
+.pt-visit{background:var(--purple-bg);color:var(--purple)}
+
+/* ============ TABLE ============ */
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+thead th{background:#f3f7f3;text-align:left;padding:12px 15px;font-size:11.5px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;border-bottom:1px solid var(--border)}
+tbody td{padding:13px 15px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody tr{transition:.12s;cursor:pointer}
+tbody tr:hover{background:#f6faf6}
+tbody tr:last-child td{border-bottom:none}
+.cust{font-weight:700;color:var(--ink)}
+.cust small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;padding:3px 11px;border-radius:20px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.p-new{background:var(--blue-bg);color:var(--blue)}
+.p-dup{background:var(--gray-bg);color:var(--gray)}
+.p-follow{background:var(--amber-bg);color:var(--amber)}
+.p-svs{background:var(--purple-bg);color:var(--purple)}
+.p-svc{background:var(--teal-bg);color:var(--teal)}
+.p-lost{background:var(--red-bg);color:var(--red)}
+.p-booked{background:#e3f5e8;color:var(--green)}
+.p-submitted{background:var(--blue-bg);color:var(--blue)}
+.p-salesapp{background:var(--purple-bg);color:var(--purple)}
+.p-finapp{background:var(--teal-bg);color:var(--teal)}
+.p-released{background:#e3f5e8;color:var(--green)}
+.p-rejected{background:var(--red-bg);color:var(--red)}
+.p-open{background:var(--amber-bg);color:var(--amber)}
+.p-progress{background:var(--blue-bg);color:var(--blue)}
+.p-resolved{background:#e3f5e8;color:var(--green)}
+.expiry{font-weight:700}
+.expiry.soon{color:var(--red)}
+
+/* filter bar */
+.filterbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:16px;box-shadow:var(--shadow)}
+.filterbar .fsearch{position:relative;flex:1;min-width:200px}
+.filterbar .fsearch input{width:100%;padding:9px 12px 9px 34px;border:1.5px solid var(--border-strong);border-radius:9px}
+.filterbar .fsearch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.fselect{padding:9px 12px;border:1.5px solid var(--border-strong);border-radius:9px;background:#fff;font-weight:600;color:var(--ink-soft);min-width:130px}
+.fselect:focus{outline:none;border-color:var(--green)}
+
+/* ============ PROJECT BOARD ============ */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.proj-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.2s;display:flex;flex-direction:column}
+.proj-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.proj-img{height:158px;background-size:cover;background-position:center;position:relative}
+.proj-img .pstatus{position:absolute;top:12px;left:12px;font-size:10.5px;font-weight:800;padding:4px 11px;border-radius:20px;text-transform:uppercase;letter-spacing:.04em;color:#fff;backdrop-filter:blur(4px)}
+.ps-launch{background:rgba(221,140,0,.92)}
+.ps-ongoing{background:rgba(31,122,61,.92)}
+.ps-possession{background:rgba(43,108,176,.92)}
+.ps-completed{background:rgba(95,111,99,.92)}
+.proj-img .pexp{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:var(--green-deep)}
+.proj-img .ploc{position:absolute;bottom:0;left:0;right:0;padding:24px 14px 9px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font-size:12px;font-weight:600}
+.proj-body{padding:15px;flex:1;display:flex;flex-direction:column}
+.proj-body h3{font-size:18px;font-weight:800;color:var(--green-deep)}
+.proj-meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 13px}
+.proj-meta span{font-size:11px;font-weight:700;background:var(--bg-2);color:var(--ink-soft);padding:3px 9px;border-radius:6px}
+.unit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:9px;overflow:hidden;margin-bottom:13px}
+.unit-grid>div{background:#fff;padding:9px 6px;text-align:center}
+.unit-grid .uv{font-size:17px;font-weight:800;font-family:'Bricolage Grotesque',sans-serif}
+.unit-grid .ul{font-size:9.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.unit-grid .uv.av{color:var(--green)}.unit-grid .uv.bk{color:var(--blue)}.unit-grid .uv.bl{color:var(--amber)}
+.avail-row{font-size:12px;color:var(--ink-soft);margin-bottom:7px;display:flex;gap:6px;align-items:flex-start}
+.avail-row b{color:var(--ink);font-weight:700;flex-shrink:0;min-width:74px}
+.proj-foot{margin-top:auto;padding-top:12px;display:flex;gap:8px}
+
+/* ============ REPORTS ============ */
+.report-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.report-cat{margin-bottom:26px}
+.report-cat h3{font-size:15px;color:var(--green-deep);margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.report-cat h3 .ic{width:30px;height:30px;border-radius:9px;background:var(--green-deep);color:#fff;display:flex;align-items:center;justify-content:center}
+.report-item{background:#fff;border:1px solid var(--border);border-radius:11px;padding:14px 15px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);transition:.15s;cursor:pointer}
+.report-item:hover{border-color:var(--green);transform:translateX(3px)}
+.report-item .ri-ic{width:34px;height:34px;border-radius:9px;background:var(--bg-2);color:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.report-item .ri-t{font-size:13.5px;font-weight:700;line-height:1.3}
+.report-item .ri-d{font-size:11.5px;color:var(--muted)}
+.report-item .ri-go{margin-left:auto;color:var(--muted)}
+
+/* ============ MODAL ============ */
+.modal-overlay{position:fixed;inset:0;background:rgba(15,38,28,.55);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-start;justify-content:center;padding:32px 16px;overflow-y:auto}
+.modal-overlay.show{display:flex;animation:fade .2s}
+.modal{background:var(--bg);border-radius:18px;width:100%;max-width:560px;box-shadow:var(--shadow-lg);overflow:hidden;animation:pop .25s cubic-bezier(.34,1.4,.5,1)}
+.modal.wide{max-width:760px}
+@keyframes pop{from{transform:scale(.95) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.modal-head{background:linear-gradient(135deg,var(--green-deep),var(--green));color:#fff;padding:20px 24px;display:flex;align-items:flex-start;justify-content:space-between}
+.modal-head h3{font-size:19px;font-weight:800}
+.modal-head p{font-size:13px;opacity:.9;margin-top:3px}
+.modal-head .x{color:#fff;font-size:22px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.modal-head .x:hover{background:rgba(255,255,255,.18)}
+.modal-body{padding:22px 24px;max-height:64vh;overflow-y:auto}
+.modal-foot{padding:16px 24px;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid .full{grid-column:1/-1}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.form-sec{font-size:12px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.05em;margin:6px 0 2px;grid-column:1/-1;display:flex;align-items:center;gap:8px}
+.form-sec::after{content:"";flex:1;height:1px;background:var(--border)}
+.fileup{border:2px dashed var(--border-strong);border-radius:11px;padding:18px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s;background:#fff}
+.fileup:hover{border-color:var(--green);color:var(--green);background:#f6faf6}
+.fileup svg{margin-bottom:6px}
+.fileup .ff{font-size:12.5px;font-weight:700}
+.fileup .fs{font-size:11px;margin-top:2px}
+.fileup.has{border-color:var(--green);color:var(--green);background:#f0f8f1}
+.calc-box{background:#f0f8f1;border:1px solid #cce8d2;border-radius:11px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between}
+.calc-box .cl{font-size:12px;color:var(--ink-soft);font-weight:700}
+.calc-box .cv{font-size:22px;font-weight:800;color:var(--green-deep);font-family:'Bricolage Grotesque',sans-serif}
+
+/* project detail */
+.pd-hero{height:170px;background-size:cover;background-position:center;border-radius:12px;position:relative;margin-bottom:18px}
+.pd-hero .v{position:absolute;inset:0;background:linear-gradient(transparent,rgba(15,68,41,.85));border-radius:12px;display:flex;align-items:flex-end;padding:18px}
+.pd-hero h3{color:#fff;font-size:24px;font-weight:800}
+.pd-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:560px){.pd-cols{grid-template-columns:1fr}}
+.pd-block h4{font-size:13px;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
+.pd-line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--border);font-size:13px}
+.pd-line b{font-weight:800}
+
+/* toast */
+.toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:10px;align-items:center}
+.toast{background:#fff;border:1px solid var(--border);border-left:5px solid var(--green);border-radius:11px;padding:14px 18px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:13px;min-width:300px;max-width:440px;animation:toastin .3s cubic-bezier(.34,1.4,.5,1)}
+.toast.warn{border-left-color:var(--gold)}
+.toast.err{border-left-color:var(--red)}
+@keyframes toastin{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+.toast .ti{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#e3f5e8;color:var(--green)}
+.toast.warn .ti{background:var(--amber-bg);color:var(--amber)}
+.toast.err .ti{background:var(--red-bg);color:var(--red)}
+.toast .tt{font-size:13.5px;font-weight:800}
+.toast .td{font-size:12.5px;color:var(--muted);margin-top:1px}
+
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty svg{opacity:.5;margin-bottom:12px}
+.notice{background:#fff8e8;border:1px solid #f5dca0;border-radius:11px;padding:12px 15px;font-size:13px;color:#7a5a0a;display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+</style>
+</head>
+<body>
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="loginScreen">
+  <div class="login-visual">
+    <div class="slides" id="loginSlides"></div>
+    <div class="veil"></div>
+    <div class="login-dots" id="loginDots"></div>
+    <div class="login-feature" id="loginFeature"></div>
+  </div>
+  <div class="login-panel">
+    <img class="login-logo" id="loginLogo" alt="Veegaland Homes">
+    <!-- login form -->
+    <div id="loginForm">
+      <h2>Partner Connect</h2>
+      <p class="login-sub">Channel Partner Portal — sign in to manage your leads, bookings &amp; commissions.</p>
+      <div class="field">
+        <label>Username / Registered Mobile</label>
+        <input class="input" id="loginUser" placeholder="e.g. partner@firm.com" value="rahul.realty">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input class="input" id="loginPass" type="password" placeholder="Enter password" value="demo1234">
+          <span class="eye" onclick="togglePass()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+        </div>
+      </div>
+      <div class="login-row">
+        <label><input type="checkbox" checked> Remember me</label>
+        <span class="link" onclick="showForgot()">Forgot password?</span>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="doLogin()">Sign In</button>
+      <div class="login-divider">New channel partner?</div>
+      <button class="btn btn-gold btn-block" onclick="openRegister()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+        Register as Partner
+      </button>
+    </div>
+    <!-- forgot form -->
+    <div id="forgotForm" class="hidden">
+      <h2>Reset Password</h2>
+      <p class="login-sub">Enter your registered email or mobile. We'll send a secure reset link / OTP.</p>
+      <div class="field">
+        <label>Registered Email / Mobile</label>
+        <input class="input" id="forgotInput" placeholder="you@example.com">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="sendReset()">Send Reset Link</button>
+      <div style="margin-top:18px;text-align:center"><span class="link" onclick="backToLogin()">&larr; Back to Sign In</span></div>
+    </div>
+    <div class="login-foot">Veegaland Developers Ltd. · CIN U45201KL2007PLC021107<br>By signing in you agree to the Partner Terms &amp; Code of Conduct.</div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app">
+  <!-- topbar -->
+  <header class="topbar">
+    <img class="logo" id="appLogo" alt="Veegaland">
+    <div class="global-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input placeholder="Search leads, projects, invoices…">
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" title="Raise a ticket" onclick="openTicket()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7h6m-6 4h6m-7 9 3.5-2 3.5 2V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16Z"/></svg>
+      </button>
+      <button class="icon-btn" title="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span class="badge-dot"></span>
+      </button>
+      <div class="partner-chip" title="My profile">
+        <div class="avatar">RR</div>
+        <div>
+          <div class="nm">Rahul Realty</div>
+          <div class="rk">★ Gold Partner</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- tabs -->
+  <nav class="tabbar" id="tabbar"></nav>
+  <!-- main -->
+  <main class="main" id="mainArea"></main>
+</div>
+
+<div class="modal-overlay" id="modalOverlay"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+const LOGO = "data:image/jpeg;base64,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";
+const VG = "https://www.veegaland.com/wp-content/uploads/2026/01/";
+
+/* ---------- DATA ---------- */
+const PROJECTS = [
+  {id:"LLU",name:"Lluvia Garden",loc:"Akkulam, Trivandrum",status:"launch",statusLabel:"New Launch",img:VG+"Living_HQ_Out.jpg",possession:"Dec 2028",
+   total:96,available:71,booked:18,blocked:7,bhk:["3 BHK","4 BHK"],sizes:["1640 sqft","1820 sqft","2240 sqft"],
+   floors:[{f:"Basement",a:0},{f:"Ground",a:0},{f:"1–4 Floor",a:22},{f:"5–8 Floor",a:24},{f:"9–12 Floor",a:25}],
+   facing:[{d:"East",a:24},{d:"West",a:18},{d:"North",a:15},{d:"South",a:14}], priceFrom:"₹1.42 Cr", booking:0},
+  {id:"FLO",name:"Flora",loc:"Edappally, Kochi",status:"ongoing",statusLabel:"Ongoing",img:VG+"MASTER-BEDROOM-HQ-out-.jpg",possession:"Jun 2027",
+   total:120,available:34,booked:78,blocked:8,bhk:["2 BHK","3 BHK"],sizes:["1190 sqft","1340 sqft","1510 sqft"],
+   floors:[{f:"1–5 Floor",a:8},{f:"6–10 Floor",a:12},{f:"11–15 Floor",a:14}],
+   facing:[{d:"East",a:12},{d:"West",a:9},{d:"North",a:7},{d:"South",a:6}], priceFrom:"₹98 L", booking:0},
+  {id:"CAS",name:"Casabella",loc:"Thrikkakara, Kakkanad",status:"ongoing",statusLabel:"Ongoing",img:VG+"Dining_HQ_Out.jpg",possession:"Mar 2027",
+   total:84,available:21,booked:55,blocked:8,bhk:["2 BHK","3 BHK"],sizes:["1240 sqft","1420 sqft"],
+   floors:[{f:"1–4 Floor",a:6},{f:"5–8 Floor",a:8},{f:"9–12 Floor",a:7}],
+   facing:[{d:"East",a:8},{d:"West",a:6},{d:"North",a:4},{d:"South",a:3}], priceFrom:"₹1.05 Cr", booking:0},
+  {id:"SER",name:"Serene",loc:"Thrippunithura, Kochi",status:"ongoing",statusLabel:"Ongoing",img:VG+"Balcony-HQ.jpg",possession:"Sep 2027",
+   total:108,available:47,booked:52,blocked:9,bhk:["2 BHK","3 BHK","4 BHK"],sizes:["1280 sqft","1460 sqft","1980 sqft"],
+   floors:[{f:"1–5 Floor",a:16},{f:"6–10 Floor",a:17},{f:"11–14 Floor",a:14}],
+   facing:[{d:"East",a:15},{d:"West",a:12},{d:"North",a:11},{d:"South",a:9}], priceFrom:"₹1.18 Cr", booking:0},
+  {id:"QPK",name:"Queens Park",loc:"Edappally, Kochi",status:"possession",statusLabel:"Possession",img:VG+"lobby-cam1_Out.jpg",possession:"Ready",
+   total:72,available:9,booked:61,blocked:2,bhk:["3 BHK"],sizes:["1520 sqft","1680 sqft"],
+   floors:[{f:"7–9 Floor",a:3},{f:"10–12 Floor",a:6}],
+   facing:[{d:"East",a:4},{d:"West",a:3},{d:"North",a:2},{d:"South",a:0}], priceFrom:"₹1.32 Cr", booking:0},
+  {id:"GCP",name:"Green Capitol",loc:"Akkulam, Trivandrum",status:"ongoing",statusLabel:"Ongoing",img:VG+"Landscape-out.jpg",possession:"Dec 2027",
+   total:90,available:38,booked:46,blocked:6,bhk:["2 BHK","3 BHK"],sizes:["1150 sqft","1360 sqft"],
+   floors:[{f:"1–5 Floor",a:14},{f:"6–10 Floor",a:13},{f:"11–13 Floor",a:11}],
+   facing:[{d:"East",a:12},{d:"West",a:10},{d:"North",a:9},{d:"South",a:7}], priceFrom:"₹89 L", booking:0},
+  {id:"SYM",name:"Symphony",loc:"Chevayur, Calicut",status:"ongoing",statusLabel:"Ongoing",img:VG+"kitchen-OUT.jpg",possession:"Aug 2027",
+   total:66,available:29,booked:31,blocked:6,bhk:["2 BHK","3 BHK"],sizes:["1210 sqft","1390 sqft"],
+   floors:[{f:"1–4 Floor",a:10},{f:"5–8 Floor",a:11},{f:"9–11 Floor",a:8}],
+   facing:[{d:"East",a:9},{d:"West",a:8},{d:"North",a:7},{d:"South",a:5}], priceFrom:"₹82 L", booking:0},
+  {id:"ELA",name:"Elanza",loc:"Kuriachira, Thrissur",status:"completed",statusLabel:"Completed",img:VG+"Pool_02-HQ.jpg",possession:"Ready",
+   total:60,available:4,booked:55,blocked:1,bhk:["2 BHK","3 BHK"],sizes:["1180 sqft","1330 sqft"],
+   floors:[{f:"9 Floor",a:1},{f:"11 Floor",a:3}],
+   facing:[{d:"East",a:2},{d:"West",a:1},{d:"North",a:1},{d:"South",a:0}], priceFrom:"₹76 L", booking:0},
+];
+const pName = id => (PROJECTS.find(p=>p.id===id)||{}).name||id;
+
+const LEADS = [
+  {id:"L-2041",name:"Anand Menon",phone:"+91 98470 11223",email:"anand.m@gmail.com",proj:"LLU",created:"03 Jun 2026",status:"new",expiry:"18 Jun 2026",bhk:"3 BHK",budget:"₹1.4–1.6 Cr",loc:"Trivandrum"},
+  {id:"L-2038",name:"Priya Raghavan",phone:"+91 99950 88776",email:"priya.r@yahoo.com",proj:"FLO",created:"02 Jun 2026",status:"svs",expiry:"17 Jun 2026",bhk:"2 BHK",budget:"₹95 L–1.1 Cr",loc:"Kochi"},
+  {id:"L-2034",name:"Thomas Kurian",phone:"+91 97447 55198",email:"tk.kurian@gmail.com",proj:"CAS",created:"01 Jun 2026",status:"svc",expiry:"16 Jun 2026",bhk:"3 BHK",budget:"₹1.0–1.2 Cr",loc:"Kakkanad"},
+  {id:"L-2029",name:"Rdm Builders Ref",phone:"+91 90370 44521",email:"—",proj:"LLU",created:"31 May 2026",status:"dup",expiry:"—",bhk:"4 BHK",budget:"₹2 Cr+",loc:"Trivandrum"},
+  {id:"L-2027",name:"Fathima Beevi",phone:"+91 95390 77410",email:"fathima.b@gmail.com",proj:"SER",created:"30 May 2026",status:"follow",expiry:"14 Jun 2026",bhk:"3 BHK",budget:"₹1.1–1.3 Cr",loc:"Thrippunithura"},
+  {id:"L-2021",name:"Joseph Varghese",phone:"+91 94951 33027",email:"jvarghese@outlook.com",proj:"QPK",created:"28 May 2026",status:"booked",expiry:"Converted",bhk:"3 BHK",budget:"₹1.3 Cr",loc:"Edappally"},
+  {id:"L-2018",name:"Nisha Pillai",phone:"+91 98959 22640",email:"nisha.p@gmail.com",proj:"GCP",created:"27 May 2026",status:"lost",expiry:"Expired",bhk:"2 BHK",budget:"₹85–95 L",loc:"Akkulam"},
+  {id:"L-2014",name:"Sreejith Nair",phone:"+91 90729 18345",email:"sree.nair@gmail.com",proj:"SYM",created:"25 May 2026",status:"svc",expiry:"09 Jun 2026",bhk:"2 BHK",budget:"₹80–90 L",loc:"Calicut"},
+  {id:"L-2009",name:"Deepa Krishnan",phone:"+91 99461 70028",email:"deepa.k@gmail.com",proj:"FLO",created:"24 May 2026",status:"follow",expiry:"07 Jun 2026",bhk:"3 BHK",budget:"₹1.2–1.4 Cr",loc:"Edappally"},
+  {id:"L-2003",name:"Abdul Rahman",phone:"+91 95626 41190",email:"a.rahman@gmail.com",proj:"LLU",created:"22 May 2026",status:"svs",expiry:"06 Jun 2026",bhk:"4 BHK",budget:"₹1.8–2 Cr",loc:"Trivandrum"},
+];
+const STATUS = {new:["New","p-new"],dup:["Duplicate","p-dup"],follow:["Follow-up","p-follow"],svs:["Site Visit Scheduled","p-svs"],svc:["Site Visit Completed","p-svc"],lost:["Lost","p-lost"],booked:["Booked","p-booked"]};
+
+const INVOICES = [
+  {id:"INV-0142",status:"released",date:"02 Jun 2026",amount:"₹2,64,000",proj:"QPK",cust:"Joseph Varghese",unit:"QP-1102",bv:"₹1,32,00,000"},
+  {id:"INV-0138",status:"finapp",date:"28 May 2026",amount:"₹1,98,000",proj:"ELA",cust:"Maya Suresh",unit:"EL-0904",bv:"₹99,00,000"},
+  {id:"INV-0131",status:"salesapp",date:"21 May 2026",amount:"₹2,40,000",proj:"CAS",cust:"Roy Mathew",unit:"CB-0805",bv:"₹1,20,00,000"},
+  {id:"INV-0126",status:"submitted",date:"18 May 2026",amount:"₹2,84,000",proj:"LLU",cust:"S. Ganesh",unit:"LL-1203",bv:"₹1,42,00,000"},
+  {id:"INV-0119",status:"rejected",date:"12 May 2026",amount:"₹1,64,000",proj:"SYM",cust:"Vinod K",unit:"SY-0606",bv:"₹82,00,000"},
+];
+const INVSTATUS={submitted:["Submitted","p-submitted"],salesapp:["Sales Approved","p-salesapp"],finapp:["Finance Approved","p-finapp"],released:["Payment Released","p-released"],rejected:["Rejected","p-rejected"]};
+
+const TICKETS=[
+  {id:"TK-318",type:"Payment Issue",subject:"INV-0119 rejected without reason",status:"progress",date:"03 Jun 2026"},
+  {id:"TK-309",type:"Lead Duplication",subject:"L-2029 wrongly marked duplicate",status:"open",date:"31 May 2026"},
+  {id:"TK-297",type:"Site Visit Dispute",subject:"Credit not assigned for Serene visit",status:"resolved",date:"24 May 2026"},
+];
+const TKSTATUS={open:["Open","p-open"],progress:["In Progress","p-progress"],resolved:["Resolved","p-resolved"]};
+
+const PLAN_FOLLOW=[
+  {t:"10:30",ap:"AM",n:"Fathima Beevi",m:"Serene · ₹1.1–1.3 Cr · call back on price",type:"follow"},
+  {t:"01:00",ap:"PM",n:"Deepa Krishnan",m:"Flora · share 3 BHK floor plan",type:"follow"},
+  {t:"04:30",ap:"PM",n:"Sreejith Nair",m:"Symphony · negotiate booking advance",type:"follow"},
+];
+const PLAN_VISITS=[
+  {t:"11:00",ap:"AM",n:"Priya Raghavan",m:"Flora · sample flat tour",type:"visit"},
+  {t:"03:00",ap:"PM",n:"Abdul Rahman",m:"Lluvia Garden · 4 BHK site walk",type:"visit"},
+];
+const BANNERS=[
+  {tag:"New Launch · Trivandrum",h:"Lluvia Garden — Akkulam",p:"3 & 4 BHK Luxe residences · ₹50,000 per booking incentive this quarter",img:VG+"Living_HQ_Out.jpg"},
+  {tag:"Boosted Commission",h:"Flora · Edappally",p:"Earn 0.5% extra on every Flora booking closed before 30 Jun",img:VG+"MASTER-BEDROOM-HQ-out-.jpg"},
+  {tag:"Ready to Move",h:"Queens Park & Elanza",p:"Only a handful of units left — instant possession, faster commission payout",img:VG+"Pool_02-HQ.jpg"},
+];
+
+/* ---------- TABS ---------- */
+const TABS=[
+  {id:"home",label:"Home",icon:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>'},
+  {id:"leads",label:"Leads",icon:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',count:LEADS.length},
+  {id:"projects",label:"Project Board",icon:'<rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>',count:PROJECTS.length},
+  {id:"invoices",label:"Invoices",icon:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',count:INVOICES.length},
+  {id:"reports",label:"Reports",icon:'<path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/>'},
+  {id:"support",label:"Support",icon:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>'},
+];
+let activeTab="home";
+function renderTabs(){
+  document.getElementById('tabbar').innerHTML=TABS.map(t=>`
+    <button class="tab ${t.id===activeTab?'active':''}" onclick="switchTab('${t.id}')">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${t.icon}</svg>
+      ${t.label}${t.count!=null?`<span class="tcount">${t.count}</span>`:''}
+    </button>`).join('');
+}
+function switchTab(id){activeTab=id;renderTabs();renderView();document.getElementById('mainArea').scrollTop=0;}
+function renderView(){
+  const m=document.getElementById('mainArea');
+  if(activeTab==='home')m.innerHTML=viewHome();
+  else if(activeTab==='leads')m.innerHTML=viewLeads();
+  else if(activeTab==='projects')m.innerHTML=viewProjects();
+  else if(activeTab==='invoices')m.innerHTML=viewInvoices();
+  else if(activeTab==='reports')m.innerHTML=viewReports();
+  else if(activeTab==='support')m.innerHTML=viewSupport();
+  if(activeTab==='home')initHomeCarousel();
+}
+
+/* ---------- HOME ---------- */
+let planTab='follow';
+function viewHome(){
+  const banners=BANNERS.map((b,i)=>`
+    <div class="cslide" style="background-image:url('${b.img}')">
+      <div class="cveil"></div>
+      <div class="ctext"><span class="ctag">${b.tag}</span><h3>${b.h}</h3><p>${b.p}</p></div>
+    </div>`).join('');
+  const dots=BANNERS.map((b,i)=>`<i class="${i===0?'on':''}" onclick="goSlide(${i})"></i>`).join('');
+  const kpis=[
+    {t:"New Leads",v:"24",d:"+6 this week",dir:"up",c:"var(--blue)",bg:"var(--blue-bg)",ic:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>'},
+    {t:"Site Visits Scheduled",v:"8",d:"2 today",dir:"up",c:"var(--purple)",bg:"var(--purple-bg)",ic:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'},
+    {t:"Visits Completed",v:"15",d:"+3 this week",dir:"up",c:"var(--teal)",bg:"var(--teal-bg)",ic:'<path d="M20 6 9 17l-5-5"/>'},
+    {t:"Booked",v:"6",d:"+1 this week",dir:"up",c:"var(--green)",bg:"#e3f5e8",ic:'<path d="M3 9 12 2l9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'},
+    {t:"Lost Leads",v:"3",d:"-1 vs last wk",dir:"up",c:"var(--red)",bg:"var(--red-bg)",ic:'<path d="M18 6 6 18M6 6l12 12"/>'},
+    {t:"Commission Earned",v:"₹14.2L",d:"₹4.6L pending",dir:"up",c:"var(--gold-deep)",bg:"var(--amber-bg)",ic:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9a2.5 2 0 0 0-2.5-1.5C10.5 7.5 9 8 9 9.5s1.5 2 3 2.5 3 1 3 2.5-1.5 2-3 2a2.5 2 0 0 1-2.5-1.5M12 6v1.5M12 16.5V18"/>'},
+  ];
+  const kpiHtml=kpis.map(k=>`
+    <div class="kpi" style="--accent:${k.c};--accent-bg:${k.bg}" onclick="switchTab('leads')">
+      <div class="kt"><span class="ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${k.ic}</svg></span>${k.t}</div>
+      <div class="kv">${k.v}</div>
+      <div class="kd up">${k.d}</div>
+    </div>`).join('');
+
+  // project-wise leads
+  const leadByProj=[{n:"Lluvia Garden",s:"New launch surge",v:9,mx:9},{n:"Flora",s:"Edappally",v:6,mx:9},{n:"Serene",s:"Thrippunithura",v:5,mx:9},{n:"Casabella",s:"Kakkanad",v:4,mx:9}];
+  const leadBars=leadByProj.map(b=>`<div class="barrow"><div class="bn">${b.n}<small>${b.s}</small></div><div class="bartrack"><div class="barfill" style="width:${b.v/b.mx*100}%">${b.v}</div></div></div>`).join('');
+  const visitByProj=[{n:"Lluvia Garden",v:7,mx:7},{n:"Flora",v:5,mx:7},{n:"Symphony",v:4,mx:7},{n:"Green Capitol",v:3,mx:7}];
+  const visitBars=visitByProj.map(b=>`<div class="barrow"><div class="bn">${b.n}</div><div class="bartrack"><div class="barfill gold" style="width:${b.v/b.mx*100}%">${b.v}</div></div></div>`).join('');
+  const bookByProj=[{n:"Queens Park",u:"3 units",val:"₹3.96 Cr"},{n:"Elanza",u:"2 units",val:"₹1.98 Cr"},{n:"Casabella",u:"1 unit",val:"₹1.20 Cr"}];
+  const bookRows=bookByProj.map(b=>`<div class="pd-line"><span>${b.n} <small style="color:var(--muted)">· ${b.u}</small></span><b>${b.val}</b></div>`).join('');
+  const availStat=PROJECTS.slice(0,4).map(p=>`<div><div class="l">${p.name}</div><div class="v">${p.available}</div></div>`).join('');
+
+  return `
+  <div class="page-head"><div><h2>Welcome back, Rahul 👋</h2><div class="sub">Here's your channel partner performance overview</div></div>
+    <div class="toolbar"><button class="btn btn-ghost btn-sm" onclick="switchTab('projects')">Browse Projects</button><button class="btn btn-primary btn-sm" onclick="openLead()">+ New Lead</button></div>
+  </div>
+  <div class="carousel" id="homeCarousel">
+    <div class="track" id="cTrack">${banners}</div>
+    <button class="cnav prev" onclick="slidePrev()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="cnav next" onclick="slideNext()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="cdots" id="cDots">${dots}</div>
+  </div>
+  <div class="home-grid">
+    <div>
+      <div class="kpi-row">${kpiHtml}</div>
+      <div class="card"><div class="card-head"><h3><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span> Project-wise Leads</h3><span class="card-link" onclick="switchTab('leads')">View all leads →</span></div><div class="card-body">${leadBars}</div></div>
+      <div class="card"><div class="card-head"><h3><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span> Project-wise Site Visits</h3></div><div class="card-body">${visitBars}</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px" class="bk-grid">
+        <div class="card"><div class="card-head"><h3><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 12 2l9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span> Bookings &amp; Value</h3></div><div class="card-body" style="padding-top:6px">${bookRows}<div class="pd-line" style="border:none;padding-top:11px"><b style="color:var(--green-deep)">Total Value</b><b style="color:var(--green-deep)">₹7.14 Cr</b></div></div></div>
+        <div class="card"><div class="card-head"><h3><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span> Units Available</h3></div><div class="card-body"><div class="ministat">${availStat}</div></div></div>
+      </div>
+    </div>
+    <aside>
+      <div class="card plan">
+        <div class="card-head"><h3><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span> Today's Plan</h3><span style="font-size:11px;color:var(--muted);font-weight:700">05 Jun</span></div>
+        <div class="card-body">
+          <div class="subtabs">
+            <div class="subtab ${planTab==='follow'?'active':''}" onclick="setPlan('follow')">Follow-ups · ${PLAN_FOLLOW.length}</div>
+            <div class="subtab ${planTab==='visits'?'active':''}" onclick="setPlan('visits')">Site Visits · ${PLAN_VISITS.length}</div>
+          </div>
+          <div id="planList">${renderPlan()}</div>
+          <button class="btn btn-ghost btn-block btn-sm" style="margin-top:6px" onclick="openVisit()">+ Schedule Site Visit</button>
+        </div>
+      </div>
+    </aside>
+  </div>`;
+}
+function renderPlan(){
+  const list=planTab==='follow'?PLAN_FOLLOW:PLAN_VISITS;
+  return list.map(p=>`
+    <div class="plan-item" onclick="toast('Opening '+'${p.n}','Lead timeline')">
+      <div class="plan-time"><div class="hr">${p.t}</div><div class="ap">${p.ap}</div></div>
+      <div class="plan-mid"><div class="pn">${p.n}</div><div class="pm">${p.m}</div>
+      <span class="plan-type ${p.type==='follow'?'pt-follow':'pt-visit'}">${p.type==='follow'?'Follow-up':'Site Visit'}</span></div>
+    </div>`).join('');
+}
+function setPlan(t){planTab=t;document.getElementById('planList').innerHTML=renderPlan();
+  document.querySelectorAll('.subtab').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.subtab')[t==='follow'?0:1].classList.add('active');}
+
+/* carousel */
+let cIdx=0,cTimer;
+function initHomeCarousel(){cIdx=0;clearInterval(cTimer);cTimer=setInterval(slideNext,5000);}
+function goSlide(i){cIdx=i;updateCarousel();}
+function slideNext(){cIdx=(cIdx+1)%BANNERS.length;updateCarousel();}
+function slidePrev(){cIdx=(cIdx-1+BANNERS.length)%BANNERS.length;updateCarousel();}
+function updateCarousel(){const t=document.getElementById('cTrack');if(!t)return;t.style.transform=`translateX(-${cIdx*100}%)`;
+  document.querySelectorAll('#cDots i').forEach((d,i)=>d.classList.toggle('on',i===cIdx));}
+
+/* ---------- LEADS ---------- */
+let leadFilter={q:'',proj:'',status:''};
+function viewLeads(){
+  return `
+  <div class="page-head"><div><h2>Leads</h2><div class="sub">All registered leads with live status &amp; expiry</div></div>
+    <div class="toolbar">
+      <button class="btn btn-ghost btn-sm" onclick="openVisit()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> New Site Visit</button>
+      <button class="btn btn-primary btn-sm" onclick="openLead()">+ Create Lead</button>
+    </div>
+  </div>
+  <div class="filterbar">
+    <div class="fsearch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input placeholder="Search by name or phone…" oninput="leadFilter.q=this.value;renderLeadRows()"></div>
+    <select class="fselect" onchange="leadFilter.proj=this.value;renderLeadRows()"><option value="">All Projects</option>${PROJECTS.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select>
+    <select class="fselect" onchange="leadFilter.status=this.value;renderLeadRows()"><option value="">All Status</option>${Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
+    <button class="btn btn-ghost btn-sm" onclick="resetLeadFilter()">Clear</button>
+  </div>
+  <div class="table-wrap"><div class="table-scroll"><table>
+    <thead><tr><th>Lead</th><th>Project</th><th>Phone</th><th>BHK / Budget</th><th>Created</th><th>Status</th><th>Expiry</th></tr></thead>
+    <tbody id="leadRows">${leadRows()}</tbody>
+  </table></div></div>`;
+}
+function leadRows(){
+  const r=LEADS.filter(l=>{
+    if(leadFilter.proj&&l.proj!==leadFilter.proj)return false;
+    if(leadFilter.status&&l.status!==leadFilter.status)return false;
+    if(leadFilter.q){const q=leadFilter.q.toLowerCase();if(!l.name.toLowerCase().includes(q)&&!l.phone.includes(q))return false;}
+    return true;});
+  if(!r.length)return `<tr><td colspan="7"><div class="empty"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><div>No leads match your filters</div></div></td></tr>`;
+  return r.map(l=>{const soon=['14 Jun 2026','09 Jun 2026','07 Jun 2026','06 Jun 2026'].includes(l.expiry);
+    return `<tr onclick="openLeadDetail('${l.id}')">
+    <td><div class="cust">${l.name}<small>${l.id}</small></div></td>
+    <td>${pName(l.proj)}</td><td>${l.phone}</td><td>${l.bhk}<small style="display:block;color:var(--muted);font-size:11.5px">${l.budget}</small></td>
+    <td>${l.created}</td><td><span class="pill ${STATUS[l.status][1]}">${STATUS[l.status][0]}</span></td>
+    <td class="expiry ${soon?'soon':''}">${l.expiry}</td></tr>`;}).join('');
+}
+function renderLeadRows(){const e=document.getElementById('leadRows');if(e)e.innerHTML=leadRows();}
+function resetLeadFilter(){leadFilter={q:'',proj:'',status:''};renderView();}
+
+/* ---------- PROJECTS ---------- */
+function viewProjects(){
+  const cards=PROJECTS.map(p=>`
+    <div class="proj-card">
+      <div class="proj-img" style="background-image:url('${p.img}')">
+        <span class="pstatus ps-${p.status}">${p.statusLabel}</span>
+        <button class="pexp" title="Expand details" onclick="openProject('${p.id}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <div class="ploc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ${p.loc}</div>
+      </div>
+      <div class="proj-body">
+        <h3>${p.name}</h3>
+        <div class="proj-meta">${p.bhk.map(b=>`<span>${b}</span>`).join('')}<span>From ${p.priceFrom}</span></div>
+        <div class="unit-grid">
+          <div><div class="uv">${p.total}</div><div class="ul">Total</div></div>
+          <div><div class="uv av">${p.available}</div><div class="ul">Avail</div></div>
+          <div><div class="uv bk">${p.booked}</div><div class="ul">Booked</div></div>
+          <div><div class="uv bl">${p.blocked}</div><div class="ul">Blocked</div></div>
+        </div>
+        <div class="avail-row"><b>Sizes</b><span>${p.sizes.join(' · ')}</span></div>
+        <div class="avail-row"><b>Possession</b><span>${p.possession}</span></div>
+        <div class="proj-foot">
+          <button class="btn btn-ghost btn-sm" style="flex:1" onclick="openProject('${p.id}')">View Details</button>
+          <button class="btn btn-gold btn-sm" style="flex:1" onclick="openLead('${p.id}')">Add Lead</button>
+        </div>
+      </div>
+    </div>`).join('');
+  return `<div class="page-head"><div><h2>Project Board</h2><div class="sub">Live inventory across all Veegaland projects</div></div></div>
+  <div class="proj-grid">${cards}</div>`;
+}
+
+/* ---------- INVOICES ---------- */
+let invFilter={status:'',proj:''};
+function viewInvoices(){
+  return `<div class="page-head"><div><h2>Invoices</h2><div class="sub">Commission invoices &amp; payout status</div></div>
+    <div class="toolbar"><button class="btn btn-primary btn-sm" onclick="openInvoice()">+ Raise Invoice</button></div></div>
+  <div class="filterbar">
+    <select class="fselect" onchange="invFilter.status=this.value;renderInvRows()"><option value="">All Status</option>${Object.entries(INVSTATUS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select>
+    <select class="fselect" onchange="invFilter.proj=this.value;renderInvRows()"><option value="">All Projects</option>${PROJECTS.map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</select>
+    <div style="flex:1"></div><button class="btn btn-ghost btn-sm" onclick="invFilter={status:'',proj:''};renderView()">Clear</button>
+  </div>
+  <div class="table-wrap"><div class="table-scroll"><table>
+    <thead><tr><th>Invoice</th><th>Status</th><th>Date</th><th>Project</th><th>Customer</th><th>Unit</th><th>Booking Value</th><th>Commission</th></tr></thead>
+    <tbody id="invRows">${invRows()}</tbody></table></div></div>`;
+}
+function invRows(){
+  const r=INVOICES.filter(i=>(!invFilter.status||i.status===invFilter.status)&&(!invFilter.proj||i.proj===invFilter.proj));
+  if(!r.length)return `<tr><td colspan="8"><div class="empty">No invoices match your filters</div></td></tr>`;
+  return r.map(i=>`<tr onclick="toast('Invoice ${i.id}','Opening invoice detail')">
+    <td class="cust">${i.id}</td><td><span class="pill ${INVSTATUS[i.status][1]}">${INVSTATUS[i.status][0]}</span></td>
+    <td>${i.date}</td><td>${pName(i.proj)}</td><td>${i.cust}</td><td>${i.unit}</td><td>${i.bv}</td>
+    <td style="font-weight:800;color:var(--green-deep)">${i.amount}</td></tr>`).join('');
+}
+function renderInvRows(){const e=document.getElementById('invRows');if(e)e.innerHTML=invRows();}
+
+/* ---------- REPORTS ---------- */
+function viewReports(){
+  const cats=[
+    {h:"Lead Reports",ic:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>',items:[
+      ["Lead Funnel & Conversion","New → Booked drop-off"],["Lead Aging & Expiry","Leads nearing expiry"],["Lead Source Performance",""],["Duplicate Lead Report",""],["Lost Lead Reasons",""],["Lead-to-Visit Ratio",""]]},
+    {h:"Site Visit Reports",ic:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',items:[
+      ["Site Visit Calendar","Scheduled vs completed"],["Visit-to-Booking Conversion",""],["No-show / Reschedule Report",""],["Project-wise Visit Volume",""]]},
+    {h:"Sales & Booking",ic:'<path d="M3 9 12 2l9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',items:[
+      ["Booking Summary","Units & value by project"],["Sales Velocity","Bookings per month"],["Unit Inventory Status",""],["BHK / Size-wise Demand",""],["Booking Value Trend",""]]},
+    {h:"Commission & Payout",ic:'<circle cx="12" cy="12" r="9"/><path d="M12 6v12M9 9h4.5a1.5 1.5 0 0 1 0 3H9m0 0h5"/>',items:[
+      ["Commission Statement","Earned · pending · paid"],["Payout Aging Report",""],["Invoice Status Tracker",""],["TDS & GST Summary",""],["Quarterly Earnings",""]]},
+    {h:"Performance",ic:'<path d="M3 3v18h18"/><path d="m7 14 3-3 3 3 5-6"/>',items:[
+      ["Partner Scorecard","Rank & KPIs"],["Monthly Activity Report",""],["Target vs Achievement",""],["Incentive Eligibility",""]]},
+  ];
+  return `<div class="page-head"><div><h2>Reports</h2><div class="sub">Self-serve analytics — tap any report to generate &amp; export</div></div>
+    <div class="toolbar"><button class="btn btn-ghost btn-sm">Export All (PDF)</button></div></div>
+  ${cats.map(c=>`<div class="report-cat"><h3><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${c.ic}</svg></span>${c.h}</h3>
+    <div class="report-grid">${c.items.map(it=>`<div class="report-item" onclick="toast('${it[0]}','Generating report…')">
+      <div class="ri-ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div>
+      <div><div class="ri-t">${it[0]}</div>${it[1]?`<div class="ri-d">${it[1]}</div>`:''}</div>
+      <span class="ri-go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></span></div>`).join('')}</div></div>`).join('')}`;
+}
+
+/* ---------- SUPPORT ---------- */
+function viewSupport(){
+  return `<div class="page-head"><div><h2>Support &amp; Tickets</h2><div class="sub">Raise &amp; track issues — payments, disputes, duplications</div></div>
+    <div class="toolbar"><button class="btn btn-primary btn-sm" onclick="openTicket()">+ Raise Ticket</button></div></div>
+  <div class="notice"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    <span>Average first response time: <b>4 working hours</b>. Payment disputes are routed to Finance, lead/visit disputes to Sales Ops.</span></div>
+  <div class="table-wrap"><div class="table-scroll"><table>
+    <thead><tr><th>Ticket</th><th>Category</th><th>Subject</th><th>Status</th><th>Raised</th></tr></thead>
+    <tbody>${TICKETS.map(t=>`<tr onclick="toast('${t.id}','Opening ticket thread')"><td class="cust">${t.id}</td><td>${t.type}</td><td>${t.subject}</td><td><span class="pill ${TKSTATUS[t.status][1]}">${TKSTATUS[t.status][0]}</span></td><td>${t.date}</td></tr>`).join('')}</tbody>
+  </table></div></div>`;
+}
+
+/* ---------- MODALS ---------- */
+function openModal(html,wide){const o=document.getElementById('modalOverlay');o.innerHTML=`<div class="modal ${wide?'wide':''}">${html}</div>`;o.classList.add('show');
+  o.onclick=e=>{if(e.target===o)closeModal();};}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show');}
+
+function mHead(title,sub){return `<div class="modal-head"><div><h3>${title}</h3>${sub?`<p>${sub}</p>`:''}</div><button class="x" onclick="closeModal()">&times;</button></div>`;}
+function fileUp(label){return `<div class="fileup" onclick="this.classList.add('has');this.querySelector('.ff').textContent='✓ ${label} attached';this.querySelector('.fs').textContent='filename.pdf · 248 KB'">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+  <div class="ff">${label}</div><div class="fs">Click to upload · PDF/JPG</div></div>`;}
+
+/* Register */
+function openRegister(){
+  openModal(mHead("Channel Partner Registration","Complete your KYC — our team verifies &amp; issues login credentials")+`
+  <div class="modal-body"><div class="form-grid">
+    <div class="form-sec">Firm &amp; Contact</div>
+    <div class="field"><label>Full Name <span class="req">*</span></label><input class="input" placeholder="Contact person name"></div>
+    <div class="field"><label>Firm / Agency Name <span class="req">*</span></label><input class="input" placeholder="Registered business name"></div>
+    <div class="field"><label>Mobile Number <span class="req">*</span></label><input class="input" placeholder="+91"></div>
+    <div class="field"><label>Email <span class="req">*</span></label><input class="input" placeholder="you@firm.com"></div>
+    <div class="field"><label>City / Operating Area</label><input class="input" placeholder="e.g. Kochi, Trivandrum"></div>
+    <div class="field"><label>Partner Type</label><select class="input"><option>Individual Agent</option><option>Proprietorship Firm</option><option>Partnership / LLP</option><option>Pvt Ltd Company</option></select></div>
+    <div class="form-sec">Business Profile</div>
+    <div class="field"><label>Years in Real Estate</label><select class="input"><option>&lt; 1 year</option><option>1–3 years</option><option>3–5 years</option><option>5–10 years</option><option>10+ years</option></select></div>
+    <div class="field"><label>RERA Agent Reg. No.</label><input class="input" placeholder="K-RERA/AG/..."></div>
+    <div class="field"><label>GST Number</label><input class="input" placeholder="32XXXXX...."></div>
+    <div class="field"><label>PAN Number <span class="req">*</span></label><input class="input" placeholder="ABCDE1234F"></div>
+    <div class="field"><label>Avg. Monthly Closures</label><select class="input"><option>0–1</option><option>2–4</option><option>5–9</option><option>10+</option></select></div>
+    <div class="field"><label>Primary Markets Worked</label><input class="input" placeholder="Luxury / Mid / Plots…"></div>
+    <div class="field full"><label>Bank A/C for Commission Payout</label><input class="input" placeholder="Account no. & IFSC"></div>
+    <div class="form-sec">Documents</div>
+    <div class="field">${fileUp("PAN Card")}</div>
+    <div class="field">${fileUp("GST Certificate")}</div>
+    <div class="field">${fileUp("RERA Certificate")}</div>
+    <div class="field">${fileUp("Cancelled Cheque")}</div>
+    <div class="field full"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:600;color:var(--ink-soft)"><input type="checkbox" style="margin-top:3px">I agree to the Veegaland Channel Partner Agreement, code of conduct and commission policy.</label></div>
+  </div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="submitRegister()">Submit Registration</button></div>`,true);
+}
+function submitRegister(){closeModal();
+  openModal(`<div style="padding:42px 34px;text-align:center">
+    <div style="width:72px;height:72px;border-radius:50%;background:#e3f5e8;display:flex;align-items:center;justify-content:center;margin:0 auto 18px">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h3 style="font-size:22px;color:var(--green-deep);margin-bottom:8px">Thanks for registering!</h3>
+    <p style="color:var(--ink-soft);font-size:14px;line-height:1.6;max-width:380px;margin:0 auto">Our partner team will <b>verify your details</b> and share your login credentials over email &amp; SMS within <b>1–2 working days</b>.</p>
+    <button class="btn btn-primary btn-block" style="margin-top:24px" onclick="closeModal()">Back to Login</button></div>`);
+}
+
+/* Create Lead */
+function openLead(projId){
+  openModal(mHead("Create New Lead","Register a customer to lock your credit")+`
+  <div class="notice"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Register early! Credit goes to the partner whose lead is captured <b>first</b>. Bring the customer to site to confirm the credit.</span></div>
+  <div class="modal-body"><div class="form-grid">
+    <div class="field"><label>Customer Name <span class="req">*</span></label><input class="input" id="ldName" placeholder="Full name"></div>
+    <div class="field"><label>Phone Number <span class="req">*</span></label><input class="input" id="ldPhone" placeholder="+91" value=""></div>
+    <div class="field"><label>Email</label><input class="input" placeholder="optional"></div>
+    <div class="field"><label>Alternate Number</label><input class="input" placeholder="optional"></div>
+    <div class="field"><label>Project Interested <span class="req">*</span></label><select class="input">${PROJECTS.map(p=>`<option value="${p.id}" ${p.id===projId?'selected':''}>${p.name} — ${p.loc}</option>`).join('')}</select></div>
+    <div class="field"><label>BHK Type</label><select class="input"><option>2 BHK</option><option>3 BHK</option><option>4 BHK</option></select></div>
+    <div class="field"><label>Budget</label><select class="input"><option>₹75 L – 1 Cr</option><option>₹1 – 1.5 Cr</option><option>₹1.5 – 2 Cr</option><option>₹2 Cr +</option></select></div>
+    <div class="field"><label>Preferred Location</label><input class="input" placeholder="e.g. Kakkanad"></div>
+    <div class="field"><label>Occupancy</label><select class="input"><option>Self-use</option><option>Investment</option><option>NRI / Future use</option></select></div>
+    <div class="field"><label>No. of Family Members</label><input class="input" type="number" placeholder="e.g. 4"></div>
+    <div class="field full"><label>Description / Notes</label><textarea class="input" placeholder="Requirements, timeline, financing notes…"></textarea></div>
+  </div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="submitLead()">Save Lead</button></div>`);
+}
+function submitLead(){
+  const phone=(document.getElementById('ldPhone')||{}).value||'';
+  closeModal();
+  // demo duplicate detection
+  if(phone.replace(/\D/g,'').endsWith('44521')||phone.includes('90370')){
+    toast("Lead already exists","This number is already registered — you will not get the credit.","warn");
+  }else{
+    toast("Lead created successfully","Bring the customer to site to confirm your credit.","ok");
+  }
+}
+
+/* Create Site Visit */
+function openVisit(){
+  openModal(mHead("Schedule Site Visit","Plan a customer visit — appears in Today's Plan")+`
+  <div class="modal-body"><div class="form-grid">
+    <div class="field full"><label>Lead / Customer</label><select class="input">${LEADS.filter(l=>!['lost','dup','booked'].includes(l.status)).map(l=>`<option>${l.name} (${l.id})</option>`).join('')}</select></div>
+    <div class="field"><label>Project <span class="req">*</span></label><select class="input">${PROJECTS.map(p=>`<option>${p.name}</option>`).join('')}</select></div>
+    <div class="field"><label>Date <span class="req">*</span></label><input class="input" type="date" value="2026-06-06"></div>
+    <div class="field full"><label>Time <span class="req">*</span></label><input class="input" type="time" value="11:00"></div>
+    <div class="field full"><label>Remarks</label><textarea class="input" placeholder="Sample flat tour, pickup point, customer preferences…"></textarea></div>
+  </div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="submitVisit()">Save Visit</button></div>`);
+}
+function submitVisit(){closeModal();toast("Site visit scheduled","Added to Home → Today's Plan → Site Visits.","ok");}
+
+/* Create Invoice */
+function openInvoice(){
+  const bookedLeads=LEADS.filter(l=>l.status==='booked');
+  openModal(mHead("Raise Commission Invoice","Submit for Sales → Finance approval")+`
+  <div class="modal-body"><div class="form-grid">
+    <div class="field"><label>Invoice No.</label><input class="input" value="INV-0143" readonly style="background:#f3f7f3"></div>
+    <div class="field"><label>Lead / Customer <span class="req">*</span></label><select class="input">${(bookedLeads.length?bookedLeads:LEADS).map(l=>`<option>${l.name} (${l.id})</option>`).join('')}</select></div>
+    <div class="field"><label>Project <span class="req">*</span></label><select class="input">${PROJECTS.map(p=>`<option>${p.name}</option>`).join('')}</select></div>
+    <div class="field"><label>Unit Number <span class="req">*</span></label><input class="input" placeholder="e.g. LL-1203"></div>
+    <div class="field"><label>Booking Value (₹) <span class="req">*</span></label><input class="input" id="invBV" type="number" placeholder="14200000" oninput="calcComm()"></div>
+    <div class="field"><label>Commission Rate</label><input class="input" value="2.0 %" readonly style="background:#f3f7f3"></div>
+    <div class="field full"><div class="calc-box"><div><div class="cl">Auto-calculated Commission (2%)</div></div><div class="cv" id="commVal">₹0</div></div></div>
+    <div class="field full"><label>Remarks</label><textarea class="input" placeholder="Booking ref, agreement date…"></textarea></div>
+    <div class="field full"><label>GST Invoice Upload <span class="req">*</span></label>${fileUp("GST Invoice")}</div>
+  </div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="submitInvoice()">Submit Invoice</button></div>`);
+}
+function calcComm(){const v=parseFloat((document.getElementById('invBV')||{}).value)||0;const c=Math.round(v*0.02);
+  document.getElementById('commVal').textContent='₹'+c.toLocaleString('en-IN');}
+function submitInvoice(){closeModal();toast("Invoice submitted","Sent to Sales for approval — track it under Invoices.","ok");}
+
+/* Raise Ticket */
+function openTicket(){
+  openModal(mHead("Raise a Ticket","We'll route it to the right team")+`
+  <div class="modal-body"><div class="form-grid">
+    <div class="field full"><label>Issue Category <span class="req">*</span></label><select class="input"><option>Payment / Commission Issue</option><option>Site Visit Dispute</option><option>Lead Duplication Dispute</option><option>Login / Access Issue</option><option>Project Information Request</option><option>Other</option></select></div>
+    <div class="field"><label>Related Invoice / Lead</label><input class="input" placeholder="e.g. INV-0119 / L-2029"></div>
+    <div class="field"><label>Priority</label><select class="input"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+    <div class="field full"><label>Describe the issue <span class="req">*</span></label><textarea class="input" placeholder="Explain what happened…" style="min-height:100px"></textarea></div>
+    <div class="field full"><label>Attach Evidence</label>${fileUp("Screenshot / Document")}</div>
+  </div></div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="submitTicket()">Submit Ticket</button></div>`);
+}
+function submitTicket(){closeModal();toast("Ticket raised","Ticket TK-319 created — expect a response within 4 working hours.","ok");}
+
+/* Lead detail */
+function openLeadDetail(id){
+  const l=LEADS.find(x=>x.id===id);if(!l)return;
+  openModal(mHead(l.name,l.id+" · "+pName(l.proj))+`
+  <div class="modal-body">
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+      <span class="pill ${STATUS[l.status][1]}">${STATUS[l.status][0]}</span>
+      <span class="pill p-new" style="background:var(--bg-2);color:var(--ink-soft)">Expiry: ${l.expiry}</span>
+    </div>
+    <div class="pd-cols">
+      <div class="pd-block"><h4>Contact</h4>
+        <div class="pd-line"><span>Phone</span><b>${l.phone}</b></div>
+        <div class="pd-line"><span>Email</span><b>${l.email}</b></div>
+        <div class="pd-line"><span>Location</span><b>${l.loc}</b></div>
+        <div class="pd-line"><span>Created</span><b>${l.created}</b></div>
+      </div>
+      <div class="pd-block"><h4>Requirement</h4>
+        <div class="pd-line"><span>Project</span><b>${pName(l.proj)}</b></div>
+        <div class="pd-line"><span>BHK</span><b>${l.bhk}</b></div>
+        <div class="pd-line"><span>Budget</span><b>${l.budget}</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal();openVisit()">Schedule Visit</button><button class="btn btn-gold" onclick="toast('Call logged','Follow-up recorded')">Log Follow-up</button><button class="btn btn-primary" onclick="closeModal()">Close</button></div>`);
+}
+
+/* Project detail */
+function openProject(id){
+  const p=PROJECTS.find(x=>x.id===id);if(!p)return;
+  openModal(mHead("","")+`
+  <div class="modal-body" style="padding-top:18px">
+    <div class="pd-hero" style="background-image:url('${p.img}')"><div class="v"><div><h3>${p.name}</h3><div style="color:#fff;opacity:.9;font-size:13px;font-weight:600;margin-top:2px">${p.loc} · ${p.statusLabel}</div></div></div></div>
+    <div class="unit-grid" style="margin-bottom:18px">
+      <div><div class="uv">${p.total}</div><div class="ul">Total Units</div></div>
+      <div><div class="uv av">${p.available}</div><div class="ul">Available</div></div>
+      <div><div class="uv bk">${p.booked}</div><div class="ul">Booked</div></div>
+      <div><div class="uv bl">${p.blocked}</div><div class="ul">Blocked</div></div>
+    </div>
+    <div class="pd-cols">
+      <div class="pd-block"><h4>Floor-wise Availability</h4>${p.floors.map(f=>`<div class="pd-line"><span>${f.f}</span><b>${f.a} units</b></div>`).join('')}</div>
+      <div class="pd-block"><h4>Facing-wise Availability</h4>${p.facing.map(f=>`<div class="pd-line"><span>${f.d} facing</span><b>${f.a} units</b></div>`).join('')}</div>
+    </div>
+    <div class="pd-block" style="margin-top:16px"><h4>Configuration</h4>
+      <div class="pd-line"><span>Available BHK</span><b>${p.bhk.join(', ')}</b></div>
+      <div class="pd-line"><span>Available Sizes</span><b>${p.sizes.join(', ')}</b></div>
+      <div class="pd-line"><span>Price from</span><b>${p.priceFrom}</b></div>
+      <div class="pd-line"><span>Possession</span><b>${p.possession}</b></div>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" onclick="closeModal()">Close</button><button class="btn btn-primary" onclick="closeModal();openLead('${p.id}')">+ Add Lead for ${p.name}</button></div>`,true);
+}
+
+/* ---------- TOAST ---------- */
+function toast(title,desc,type){
+  const w=document.getElementById('toastWrap');const el=document.createElement('div');
+  el.className='toast '+(type==='warn'?'warn':type==='err'?'err':'');
+  const ic=type==='warn'?'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>':type==='err'?'<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/>':'<path d="M20 6 9 17l-5-5"/>';
+  el.innerHTML=`<div class="ti"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">${ic}</svg></div><div><div class="tt">${title}</div>${desc?`<div class="td">${desc}</div>`:''}</div>`;
+  w.appendChild(el);setTimeout(()=>{el.style.transition='.3s';el.style.opacity='0';el.style.transform='translateY(10px)';setTimeout(()=>el.remove(),300);},3800);
+}
+
+/* ---------- LOGIN FLOW ---------- */
+function buildLoginVisual(){
+  document.getElementById('loginLogo').src=LOGO;
+  document.getElementById('appLogo').src=LOGO;
+  const slides=BANNERS.map((b,i)=>`<div class="slide ${i===0?'active':''}" style="background-image:url('${b.img}')"></div>`).join('');
+  document.getElementById('loginSlides').innerHTML=slides;
+  document.getElementById('loginDots').innerHTML=BANNERS.map((b,i)=>`<i class="${i===0?'on':''}" onclick="setLoginSlide(${i})"></i>`).join('');
+  setLoginSlide(0);
+  setInterval(()=>setLoginSlide((loginIdx+1)%BANNERS.length),5000);
+}
+let loginIdx=0;
+function setLoginSlide(i){loginIdx=i;const b=BANNERS[i];
+  document.querySelectorAll('#loginSlides .slide').forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.querySelectorAll('#loginDots i').forEach((d,j)=>d.classList.toggle('on',j===i));
+  document.getElementById('loginFeature').innerHTML=`<span class="lf-tag">${b.tag}</span><h1>${b.h}</h1>
+    <div class="loc"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>${b.p}</div>
+    <div class="lf-pills"><span>3 & 4 BHK Luxe</span><span>RERA Approved</span><span>Boosted Commission</span></div>`;
+}
+function togglePass(){const p=document.getElementById('loginPass');p.type=p.type==='password'?'text':'password';}
+function showForgot(){document.getElementById('loginForm').classList.add('hidden');document.getElementById('forgotForm').classList.remove('hidden');}
+function backToLogin(){document.getElementById('forgotForm').classList.add('hidden');document.getElementById('loginForm').classList.remove('hidden');}
+function sendReset(){toast("Reset link sent","Check your email / SMS for the secure reset link.","ok");backToLogin();}
+function doLogin(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('app').style.display='flex';
+  renderTabs();renderView();
+}
+
+/* init */
+buildLoginVisual();
+</script>
+</body>
+</html>
